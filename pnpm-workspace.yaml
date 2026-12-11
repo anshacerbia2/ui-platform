@@ -41,9 +41,16 @@ catalogs:
 # packages with; rolldown 1.2.14 breaks the API report (API Extractor reads a
 # declaration source map as a folder). Remove the override when the root vite
 # range starts at 8.3.3 or later.
+# cross-spawn 7.0.x, through eslint (development only), has GHSA-ghv9-86vm-4v8m
+# (critical), GHSA-m6qr-m48x-3xhh and GHSA-w3gc-668g-rf8f (high), published
+# 2026-12-01; 7.1.1 fixes all three. ws 8.22, through @vitest/browser, has
+# GHSA-37g9-w4hg-h9qr (high, 2026-12-01), fixed in 8.23.0. Remove each override
+# when the lockfile resolves a fixed version without it.
 overrides:
   'postcss@<8.5.23': ^8.5.28
   'browserslist@<4.28.7': ^4.29.3
   'tinypool@<2.1.2': ^2.1.2
   'source-map-js@<1.2.2': ^1.2.2
   'vite@<8.3.3': 8.3.3
+  'cross-spawn@^7.0.0': ^7.1.2
+  'ws@^8.0.0': ^8.23.2
